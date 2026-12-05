@@ -42,11 +42,11 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 MODULES_DIR="${SCRIPT_DIR}/modules"
 
 # Config paths
-DIST_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.6/mgk_64_k66_kernel_aarch64.user"
-MTK_DIST_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.6/mgk_64_k66.user"
-CUSTOMER_MODULES_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.6/mgk_64_k66_customer_modules_install.user"
-MERGED_UAPI_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.6/mgk_64_k66_merged_uapi_headers.user"
-CLANG_VERISON=clang-r510928
+DIST_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.18/mgk_64_k66_kernel_aarch64.user"
+MTK_DIST_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.18/mgk_64_k66.user"
+CUSTOMER_MODULES_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.18/mgk_64_k66_customer_modules_install.user"
+MERGED_UAPI_DIR="${ROOT_DIR}/out/dist/kernel_device_modules-6.18/mgk_64_k66_merged_uapi_headers.user"
+CLANG_VERISON=clang-r547379
 STRIP_BIN="${ROOT_DIR}/prebuilts/clang/host/linux-x86/${CLANG_VERISON}/bin/llvm-strip"
 
 # Validate directories exist
@@ -88,6 +88,10 @@ find "$DIST_DIR" -type f -name '*.ko' -exec cp -f {} "$MODULES_DIR/" \;
 find "$CUSTOMER_MODULES_DIR" -maxdepth 1 -type f -name '*.ko' -exec cp -f {} "$MODULES_DIR/" \;
 find "$MTK_DIST_DIR" -type f -name '*.ko' -exec cp -f {} "$MODULES_DIR/" \;
 
+# Re-apply rebuilt customer modules so they win over prebuilt copies
+# in MTK_DIST_DIR (e.g. mtk-dvfsrc.ko).
+find "$CUSTOMER_MODULES_DIR" -maxdepth 1 -type f -name '*.ko' -exec cp -f {} "$MODULES_DIR/" \;
+
 # Strip the modules
 info "Stripping debug symbols from modules..."
 find "$MODULES_DIR" -maxdepth 1 -type f -name '*.ko' -exec "$STRIP_BIN" --strip-debug {} +
@@ -106,7 +110,7 @@ done
 
 # DTB / DTBO
 info "Generating DTB & DTBO images..."
-MKDTIMG="${ROOT_DIR}/prebuilts/kernel-build-tools/linux-x86/bin/mkdtimg"
+MKDTIMG="${ROOT_DIR}/prebuilts/kernel-build-tools/linux_musl-x86/bin/mkdtimg"
 if [ ! -x "$MKDTIMG" ]; then
     MKDTIMG="$(command -v mkdtimg || true)"
 fi

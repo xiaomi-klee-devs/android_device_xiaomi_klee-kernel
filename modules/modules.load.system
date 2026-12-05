@@ -1,7 +1,6 @@
 gzvm.ko
 kheaders.ko
 zsmalloc.ko
-libarc4.ko
 virtio_pci_modern_dev.ko
 virtio_pci_legacy_dev.ko
 virtio_pci.ko
@@ -40,8 +39,8 @@ cdc-acm.ko
 usbserial.ko
 ftdi_sio.ko
 ptp.ko
-ptp_kvm.ko
 pps_core.ko
+pwrseq-core.ko
 hci_uart.ko
 btsdio.ko
 btbcm.ko
@@ -59,7 +58,7 @@ hidp.ko
 l2tp_core.ko
 l2tp_ppp.ko
 tipc.ko
-diag.ko
+tipc_diag.ko
 rfkill.ko
 9pnet.ko
 9pnet_fd.ko
@@ -74,5 +73,6 @@ nhc_udp.ko
 ieee802154_6lowpan.ko
 ieee802154.ko
 ieee802154_socket.ko
+crc-ccitt.ko
 mac802154.ko
 nfc.ko

@@ -120,6 +120,8 @@ cqhci.ko
 mtk-mmc-dbg.ko
 mtk-mmc.ko
 phy-mtk-ufs.ko
+rpmb-core.ko
+mmc_block.ko
 rpmb.ko
 rpmb-mtk.ko
 ufs-mediatek-mod.ko

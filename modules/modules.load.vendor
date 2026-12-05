@@ -2,6 +2,7 @@ simtray.ko
 xiaomi_spi_tee.ko
 sgm38121.ko
 dio8015.ko
+bfq.ko
 cfg80211.ko
 mac80211.ko
 spmi-mtk-mpu.ko
@@ -136,6 +137,7 @@ conninfra.ko
 wmt_chrdev_wifi_connac2.ko
 wlan_drv_gen4m_6899.ko
 fmradio_drv_connac2x.ko
+gnss.ko
 gps_drv_dl_v051.ko
 hf_manager.ko
 sensorhub.ko
@@ -161,6 +163,7 @@ gz_log_mod.ko
 apu_top.ko
 apusys.ko
 tmem_ffa.ko
+page_pool.ko
 mtk_sec_heap.ko
 mtk_heap_debug.ko
 mtk_heap_refill.ko
